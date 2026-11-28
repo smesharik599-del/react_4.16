@@ -82,23 +82,24 @@ function ArticlePage() {
         article: updatedArticle,
       }));
     } catch (error) {
-      setFavoriteError(error.message);
+      setFavoriteError(
+        error.message || "Не удалось изменить лайк. Попробуй ещё раз.",
+      );
     } finally {
       setFavoriteLoading(false);
     }
   }
 
   if (result.slug !== slug || result.token !== token || result.loading) {
-    return <p className="status-message">Загрузка статьи...</p>;
+    return <p>Загрузка статьи...</p>;
   }
 
   if (result.error) {
     return (
-      <div className="error-message">
+      <div>
         <p>{result.error}</p>
 
         <button
-          className="retry-button"
           type="button"
           onClick={() => setRetry((current) => current + 1)}
         >
@@ -109,65 +110,43 @@ function ArticlePage() {
   }
 
   if (!result.article) {
-    return <p className="status-message">Статья не найдена.</p>;
+    return <p>Статья не найдена.</p>;
   }
 
   const article = result.article;
 
   return (
-    <article className="article-page">
-      <div className="article-page__banner">
-        <div className="article-page__banner-content">
-          <h1>{article.title}</h1>
+    <article>
+      <h1>{article.title}</h1>
 
-          <div className="article-page__actions">
-            <span className="article-page__author">
-              {article.author.username}
-            </span>
+      <p>Автор: {article.author.username}</p>
 
-            <button
-              className={`article-like ${
-                article.favorited ? "article-like--active" : ""
-              }`}
-              type="button"
-              onClick={handleFavorite}
-              disabled={favoriteLoading}
-              aria-pressed={Boolean(article.favorited)}
-            >
-              <span aria-hidden="true">♥</span>
-              {article.favorited ? "Убрать лайк" : "Поставить лайк"} (
-              {article.favoritesCount})
-            </button>
-          </div>
+      <button
+        type="button"
+        onClick={handleFavorite}
+        disabled={favoriteLoading}
+        aria-pressed={Boolean(article.favorited)}
+      >
+        {article.favorited ? "Убрать лайк" : "Поставить лайк"} (
+        {article.favoritesCount})
+      </button>
 
-          {favoriteError && (
-            <p className="favorite-error" role="alert">
-              {favoriteError}
-            </p>
-          )}
-        </div>
-      </div>
+      {favoriteError && <p role="alert">{favoriteError}</p>}
 
-      <div className="article-page__content">
-        <ReactMarkdown>{article.body}</ReactMarkdown>
+      <ReactMarkdown>{article.body}</ReactMarkdown>
 
-        <div className="article-page__footer">
-          <span>Автор: {article.author.username}</span>
+      <hr />
 
-          <button
-            className={`article-like ${
-              article.favorited ? "article-like--active" : ""
-            }`}
-            type="button"
-            onClick={handleFavorite}
-            disabled={favoriteLoading}
-            aria-pressed={Boolean(article.favorited)}
-          >
-            <span aria-hidden="true">♥</span>
-            {article.favoritesCount}
-          </button>
-        </div>
-      </div>
+      <p>Автор: {article.author.username}</p>
+
+      <button
+        type="button"
+        onClick={handleFavorite}
+        disabled={favoriteLoading}
+        aria-pressed={Boolean(article.favorited)}
+      >
+        ♥ {article.favoritesCount}
+      </button>
     </article>
   );
 }
