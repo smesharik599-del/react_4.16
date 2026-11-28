@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
+import { useOutletContext } from "react-router";
 import ArticleCard from "../components/ArticleCard";
 import { getApi } from "../Api/getApi";
 
 const LIMIT = 10;
 
 function ArticlesPage() {
+  const { token } = useOutletContext();
+
   const [articles, setArticles] = useState([]);
   const [articlesCount, setArticlesCount] = useState(0);
   const [page, setPage] = useState(1);
@@ -24,7 +27,7 @@ function ArticlesPage() {
       const offset = (page - 1) * LIMIT;
 
       try {
-        const data = await getApi(LIMIT, offset, controller.signal);
+        const data = await getApi(LIMIT, offset, controller.signal, token);
 
         setArticles(data.articles);
         setArticlesCount(data.articlesCount);
@@ -44,10 +47,18 @@ function ArticlesPage() {
     return () => {
       controller.abort();
     };
-  }, [page, retry]);
+  }, [page, retry, token]);
 
   function handleRetry() {
     setRetry((current) => current + 1);
+  }
+
+  function handleArticleUpdate(updatedArticle) {
+    setArticles((currentArticles) =>
+      currentArticles.map((article) =>
+        article.slug === updatedArticle.slug ? updatedArticle : article,
+      ),
+    );
   }
 
   return (
@@ -84,7 +95,12 @@ function ArticlesPage() {
           <>
             <div className="articles-list">
               {articles.map((article) => (
-                <ArticleCard key={article.slug} article={article} />
+                <ArticleCard
+                  key={article.slug}
+                  article={article}
+                  token={token}
+                  onArticleUpdate={handleArticleUpdate}
+                />
               ))}
             </div>
 

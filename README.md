@@ -1,16 +1,40 @@
-# React + Vite
+# RealWorld Blog
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Блог-платформа на React, где пользователи могут читать статьи,
+создавать публикации и ставить лайки.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[Открыть приложение](ВСТАВЬ_ССЫЛКУ_VERCEL)
 
-## React Compiler
+## Возможности
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Просмотр списка статей
+- Пагинация
+- Просмотр отдельной статьи
+- Регистрация и авторизация
+- Создание и редактирование статей
+- Профиль пользователя и настройки
+- Лайки статей
+- Сохранение статуса лайка на сервере
+- Обработка ошибок API
 
-## Expanding the ESLint configuration
+## Технологии
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React
+- React Router
+- React Hook Form
+- Vite
+- React Markdown
+- ESLint
+- Prettier
+- Husky
+- lint-staged
+
+## Локальный запуск
+
+### 1. Клонировать репозиторий
+
+```bash
+git clone https://github.com/smesharik599-del/react_4.16.git
+```
