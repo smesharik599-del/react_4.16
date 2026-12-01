@@ -21,17 +21,11 @@ function Header({ token, user }) {
             <Link to="/settings" className="app-header__link">
               Settings
             </Link>
-
+            <Link to="/new-article" className="app-header__link">
+              New Article
+            </Link>
             {user && (
               <Link to="/profile" className="header-user">
-                {user.image && (
-                  <img
-                    className="header-user__avatar"
-                    src={user.image}
-                    alt=""
-                  />
-                )}
-
                 <span className="header-user__name">{user.username}</span>
               </Link>
             )}

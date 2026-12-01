@@ -1,6 +1,7 @@
 import ReactMarkdown from "react-markdown";
 import { useEffect, useState } from "react";
-import { useOutletContext, useParams } from "react-router";
+import { useNavigate, useOutletContext, useParams } from "react-router";
+
 import { getArticle, toggleFavorite } from "../Api/getApi";
 
 function ArticlePage() {
@@ -18,7 +19,9 @@ function ArticlePage() {
   const [retry, setRetry] = useState(0);
   const [favoriteLoading, setFavoriteLoading] = useState(false);
   const [favoriteError, setFavoriteError] = useState("");
-
+  const navigate = useNavigate();
+  const [deleteLoading, setDeleteLoading] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
   useEffect(() => {
     const controller = new AbortController();
 
@@ -54,7 +57,39 @@ function ArticlePage() {
       controller.abort();
     };
   }, [slug, token, retry]);
+  async function handleDelete() {
+    const confirmed = window.confirm(
+      "Ты действительно хочешь удалить эту статью?",
+    );
 
+    if (!confirmed) return;
+    if (!token || deleteLoading) return;
+
+    setDeleteLoading(true);
+    setDeleteError("");
+
+    try {
+      const response = await fetch(
+        `https://realworld.habsida.net/api/articles/${article.slug}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Token ${token}`,
+          },
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error("Не удалось удалить статью.");
+      }
+
+      navigate("/");
+    } catch (error) {
+      setDeleteError(error.message || "Ошибка при удалении статьи.");
+    } finally {
+      setDeleteLoading(false);
+    }
+  }
   async function handleFavorite() {
     const article = result.article;
 
@@ -138,15 +173,16 @@ function ArticlePage() {
       <hr />
 
       <p>Автор: {article.author.username}</p>
-
       <button
         type="button"
-        onClick={handleFavorite}
-        disabled={favoriteLoading}
-        aria-pressed={Boolean(article.favorited)}
+        onClick={() => navigate(`/articles/${article.slug}/edit`)}
       >
-        ♥ {article.favoritesCount}
+        Edit article
       </button>
+      <button type="button" onClick={handleDelete} disabled={deleteLoading}>
+        {deleteLoading ? "Deleting..." : "Delete article"}
+      </button>
+      {deleteError && <p role="alert">{deleteError}</p>}
     </article>
   );
 }
