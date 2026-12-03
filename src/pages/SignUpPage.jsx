@@ -15,10 +15,13 @@ function SignUpPage() {
   } = useForm();
 
   const password = watch("password");
+  const consent = watch("consent", false);
 
   const { saveAuthUser } = useOutletContext();
 
   async function onSubmit(data) {
+    if (!data.consent) return;
+
     try {
       const response = await fetch("https://realworld.habsida.net/api/users", {
         method: "POST",
@@ -111,9 +114,21 @@ function SignUpPage() {
         />
         {errors.confirmPassword && <p>{errors.confirmPassword.message}</p>}
 
+        <label>
+          <input
+            type="checkbox"
+            {...register("consent", {
+              required: "Необходимо согласие на обработку персональных данных",
+            })}
+          />
+          Я согласен на обработку персональных данных
+        </label>
+
+        {errors.consent && <p>{errors.consent.message}</p>}
+
         {errors.root?.server && <p>{errors.root.server.message}</p>}
 
-        <button type="submit" disabled={isSubmitting}>
+        <button type="submit" disabled={isSubmitting || !consent}>
           Sign Up
         </button>
       </form>

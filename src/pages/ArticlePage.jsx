@@ -173,15 +173,24 @@ function ArticlePage() {
       <hr />
 
       <p>Автор: {article.author.username}</p>
-      <button
-        type="button"
-        onClick={() => navigate(`/articles/${article.slug}/edit`)}
-      >
-        Edit article
-      </button>
-      <button type="button" onClick={handleDelete} disabled={deleteLoading}>
-        {deleteLoading ? "Deleting..." : "Delete article"}
-      </button>
+      <div>
+        {token ? (
+          <button
+            type="button"
+            onClick={() => navigate(`/articles/${article.slug}/edit`)}
+          >
+            Edit article
+          </button>
+        ) : (
+          <p>Пожалуйста, войдите в аккаунт, чтобы редактировать статью.</p>
+        )}
+      </div>
+      {token && (
+        <button type="button" onClick={handleDelete} disabled={deleteLoading}>
+          {deleteLoading ? "Deleting..." : "Delete article"}
+        </button>
+      )}
+
       {deleteError && <p role="alert">{deleteError}</p>}
     </article>
   );
